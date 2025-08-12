@@ -1,0 +1,33 @@
+{
+  "name": "multi-cloud-observability-design",
+  "author": "Sapna Mohanta",
+  "description": "Deploy sample app across EKS and GKE and enable observability via Meshery Playground.",
+  "clusters": [
+    {
+      "name": "eks-cluster",
+      "provider": "aws",
+      "kubecontext": "eks-context"
+    },
+    {
+      "name": "gke-cluster",
+      "provider": "gcp",
+      "kubecontext": "gke-context"
+    }
+  ],
+  "services": [
+    {
+      "name": "frontend",
+      "image": "nginx:latest",
+      "replicas": 2
+    },
+    {
+      "name": "backend",
+      "image": "hashicorp/http-echo:0.2.3",
+      "replicas": 2
+    }
+  ],
+  "serviceMesh": {
+    "name": "istio",
+    "version": "1.15"
+  }
+}
